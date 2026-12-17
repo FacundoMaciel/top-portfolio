@@ -1,34 +1,77 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import type { Coords } from '../types/weather';
 
-// Corrientes, AR: se usa si el usuario no comparte su ubicación
+// Corrientes, AR: ubicación por defecto ("Base" del portfolio)
 export const DEFAULT_LOCATION: Coords = { lat: -27.48, lon: -58.83 };
 
+const GEO_OPTIONS: PositionOptions = {
+  enableHighAccuracy: false,
+  timeout: 8000,
+  maximumAge: 30 * 60 * 1000,
+};
+
+const canGeolocate = typeof navigator !== 'undefined' && 'geolocation' in navigator;
+
 /**
- * Devuelve la ubicación del usuario. Hasta resolver la geolocalización
- * `location` es null, así el clima se pide una sola vez con la ubicación final.
+ * Nunca muestra el aviso de permisos al cargar la página:
+ * - si el usuario ya dio permiso antes, usa su ubicación;
+ * - si no, usa la ubicación por defecto y expone `requestLocation` para pedirla a demanda.
+ * `location` es null solo mientras se resuelve (milisegundos), así el clima se pide una vez.
  */
 export function useUserLocation() {
   const [location, setLocation] = useState<Coords | null>(null);
-  const [isFallback, setIsFallback] = useState(false);
+  const [isDefault, setIsDefault] = useState(false);
+  const [locating, setLocating] = useState(false);
 
-  useEffect(() => {
-    const applyFallback = () => {
-      setIsFallback(true);
-      setLocation(DEFAULT_LOCATION);
-    };
-
-    if (!navigator.geolocation) {
-      applyFallback();
-      return;
-    }
-
+  const locate = useCallback(() => {
+    setLocating(true);
     navigator.geolocation.getCurrentPosition(
-      (pos) => setLocation({ lat: pos.coords.latitude, lon: pos.coords.longitude }),
-      applyFallback,
-      { enableHighAccuracy: false, timeout: 6000, maximumAge: 10 * 60 * 1000 }
+      (pos) => {
+        setLocation({ lat: pos.coords.latitude, lon: pos.coords.longitude });
+        setIsDefault(false);
+        setLocating(false);
+      },
+      () => {
+        setLocation((prev) => prev ?? DEFAULT_LOCATION);
+        setIsDefault(true);
+        setLocating(false);
+      },
+      GEO_OPTIONS
     );
   }, []);
 
-  return { location, isFallback };
+  useEffect(() => {
+    let cancelled = false;
+    const applyDefault = () => {
+      if (cancelled) return;
+      setIsDefault(true);
+      setLocation(DEFAULT_LOCATION);
+    };
+
+    if (!canGeolocate || !navigator.permissions) {
+      applyDefault();
+      return;
+    }
+
+    navigator.permissions
+      .query({ name: 'geolocation' })
+      .then((status) => {
+        if (cancelled) return;
+        if (status.state === 'granted') locate();
+        else applyDefault();
+      })
+      .catch(applyDefault);
+
+    return () => {
+      cancelled = true;
+    };
+  }, [locate]);
+
+  return {
+    location,
+    isDefault,
+    locating,
+    canRequest: canGeolocate && isDefault,
+    requestLocation: locate,
+  };
 }

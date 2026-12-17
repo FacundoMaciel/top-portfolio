@@ -44,7 +44,8 @@ export const en: Dictionary = {
     error: 'Could not load the weather',
     noData: 'No data',
     wind: 'WIND',
-    fallback: 'No location access · showing Corrientes',
+    useMyLocation: 'Use my location',
+    locatingMe: 'Locating...',
     unknown: 'Unknown condition',
     conditions: {
       0: 'Clear sky',

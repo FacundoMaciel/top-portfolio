@@ -13,11 +13,10 @@ function App() {
 
   return (
     <>
-      <div aria-hidden className="bg-grid pointer-events-none fixed inset-0 -z-10" />
-      <div
-        aria-hidden
-        className="pointer-events-none fixed -top-40 left-1/2 -z-10 h-80 w-[40rem] max-w-full -translate-x-1/2 rounded-full bg-accent/10 blur-[120px]"
-      />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[100svh]">
+        <div className="bg-grid absolute inset-0" />
+        <div className="bg-glow absolute inset-0" />
+      </div>
 
       <Navbar />
 

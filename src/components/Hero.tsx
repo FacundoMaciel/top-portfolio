@@ -61,9 +61,14 @@ function PlayerCard() {
         <div className="min-w-0">
           <p className="truncate font-semibold">{profile.name}</p>
           <p className="flex items-center gap-2 font-mono text-xs text-muted">
-            <span
-              className={`size-1.5 shrink-0 rounded-full ${profile.available ? 'animate-pulse-dot bg-accent' : 'bg-dim'}`}
-            />
+            <span className="relative flex size-1.5 shrink-0">
+              {profile.available && (
+                <span className="absolute inset-0 animate-ping rounded-full bg-accent opacity-60" />
+              )}
+              <span
+                className={`relative size-1.5 rounded-full ${profile.available ? 'bg-accent' : 'bg-dim'}`}
+              />
+            </span>
             {profile.available ? t.player.available : t.player.unavailable}
           </p>
         </div>

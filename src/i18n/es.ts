@@ -44,7 +44,8 @@ export const es: Dictionary = {
     error: 'No se pudo cargar el clima',
     noData: 'Sin datos',
     wind: 'VIENTO',
-    fallback: 'Sin acceso a tu ubicación · mostrando Corrientes',
+    useMyLocation: 'Usar mi ubicación',
+    locatingMe: 'Ubicando...',
     unknown: 'Condición desconocida',
     conditions: {
       0: 'Despejado',

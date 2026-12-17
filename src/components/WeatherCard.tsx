@@ -1,3 +1,4 @@
+import { profile } from '../data/profile';
 import { useUserLocation } from '../hooks/useUserLocation';
 import { useCurrentWeather } from '../hooks/useWeather';
 import { usePreferences } from '../i18n/preferences';
@@ -5,16 +6,18 @@ import { usePreferences } from '../i18n/preferences';
 // Widget de clima con estilo HUD
 export function WeatherCard() {
   const { t } = usePreferences();
-  const { location, isFallback } = useUserLocation();
+  const { location, isDefault, locating, canRequest, requestLocation } = useUserLocation();
   const { weather, loading, error } = useCurrentWeather(location);
 
   return (
     <div className="border border-line bg-bg/40 p-4">
-      <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-widest text-dim">
+      <div className="flex items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-widest text-dim">
         <span>{t.weather.title}</span>
         {location && (
-          <span>
-            {location.lat.toFixed(2)}, {location.lon.toFixed(2)}
+          <span className="truncate">
+            {isDefault
+              ? profile.location
+              : `${location.lat.toFixed(2)}, ${location.lon.toFixed(2)}`}
           </span>
         )}
       </div>
@@ -47,7 +50,16 @@ export function WeatherCard() {
         )}
       </div>
 
-      {isFallback && <p className="mt-3 font-mono text-[11px] text-dim">{t.weather.fallback}</p>}
+      {canRequest && (
+        <button
+          type="button"
+          onClick={requestLocation}
+          disabled={locating}
+          className="mt-3 font-mono text-[11px] text-dim underline-offset-4 transition-colors hover:text-accent hover:underline disabled:opacity-60"
+        >
+          ⌖ {locating ? t.weather.locatingMe : t.weather.useMyLocation}
+        </button>
+      )}
     </div>
   );
 }

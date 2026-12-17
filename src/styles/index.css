@@ -1,5 +1,21 @@
 @import 'tailwindcss';
 
+/* Fuentes self-hosted (solo subconjunto latino, precargadas en index.html) */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/fonts/space-grotesk.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono.woff2') format('woff2');
+}
+
 @theme {
   --font-sans: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -15,20 +31,10 @@
   --color-on-accent: #07080c;
 
   --animate-blink: blink 1.1s steps(2, start) infinite;
-  --animate-pulse-dot: pulse-dot 2s ease-in-out infinite;
 
   @keyframes blink {
     to {
-      visibility: hidden;
-    }
-  }
-  @keyframes pulse-dot {
-    0%,
-    100% {
-      box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 60%, transparent);
-    }
-    50% {
-      box-shadow: 0 0 0 5px transparent;
+      opacity: 0;
     }
   }
 }
@@ -76,13 +82,20 @@
 }
 
 @layer components {
-  /* Fondo de grilla tenue, se desvanece hacia los bordes */
+  /* Grilla tenue + brillo de acento (gradientes estáticos: sin blur ni capas fijas) */
   .bg-grid {
     background-image:
       linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
       linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
     background-size: 56px 56px;
     mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+  }
+  .bg-glow {
+    background: radial-gradient(
+      ellipse 45% 35% at 50% 0%,
+      color-mix(in srgb, var(--color-accent) 12%, transparent),
+      transparent 70%
+    );
   }
 
   /* Esquinas tipo HUD sobre cualquier contenedor relativo */

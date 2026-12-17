@@ -51,7 +51,8 @@ export interface Dictionary {
     error: string;
     noData: string;
     wind: string;
-    fallback: string;
+    useMyLocation: string;
+    locatingMe: string;
     unknown: string;
     conditions: Record<number, string>;
   };

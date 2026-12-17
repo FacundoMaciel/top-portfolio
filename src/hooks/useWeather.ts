@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { getCurrentWeather } from '../services/openWeather';
+import { getCurrentWeather, readCachedWeather } from '../services/openWeather';
 import type { Coords, CurrentWeather } from '../types/weather';
 
 interface WeatherState {
@@ -22,6 +22,13 @@ export function useCurrentWeather(coords: Coords | null) {
   useEffect(() => {
     if (lat === undefined || lon === undefined) return;
 
+    // Si está en caché se muestra al instante, sin estado de carga
+    const cached = readCachedWeather({ lat, lon });
+    if (cached) {
+      setState({ weather: cached, loading: false, error: null });
+      return;
+    }
+
     const controller = new AbortController();
     setState((s) => ({ ...s, loading: true, error: null }));
 
@@ -29,7 +36,7 @@ export function useCurrentWeather(coords: Coords | null) {
       .then((weather) => setState({ weather, loading: false, error: null }))
       .catch(() => {
         if (controller.signal.aborted) return;
-        setState({ weather: null, loading: false, error: 'No se pudo cargar el clima' });
+        setState({ weather: null, loading: false, error: 'error' });
       });
 
     return () => controller.abort();
