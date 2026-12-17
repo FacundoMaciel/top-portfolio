@@ -1,10 +1,42 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/nave2.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>new-portfolio</title>
+    <meta name="theme-color" content="#07080c" />
+    <meta
+      name="description"
+      content="Facundo Maciel — Desarrollador Full Stack. Portfolio, proyectos y contacto."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Facundo Maciel · Full Stack Developer</title>
+    <script>
+      // Aplica tema e idioma antes del primer render (evita el destello)
+      (function () {
+        var root = document.documentElement;
+        var theme = 'dark';
+        var lang = 'es';
+        try {
+          var t = localStorage.getItem('theme');
+          var l = localStorage.getItem('lang');
+          theme =
+            t === 'light' || t === 'dark'
+              ? t
+              : matchMedia('(prefers-color-scheme: light)').matches
+                ? 'light'
+                : 'dark';
+          lang = l === 'es' || l === 'en' ? l : /^es\b/i.test(navigator.language) ? 'es' : 'en';
+        } catch (e) {}
+        root.dataset.theme = theme;
+        root.lang = lang;
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

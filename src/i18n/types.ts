@@ -1,0 +1,71 @@
+export type Lang = 'es' | 'en';
+export type Theme = 'dark' | 'light';
+
+export type SectionId = 'about' | 'skills' | 'projects' | 'experience' | 'contact';
+
+export interface Project {
+  title: string;
+  description: string;
+  tags: string[];
+  repo?: string;
+  demo?: string;
+}
+
+export interface Quest {
+  period: string;
+  role: string;
+  company: string;
+  description: string;
+}
+
+export interface Dictionary {
+  meta: { title: string; description: string };
+  nav: {
+    links: { id: SectionId; label: string }[];
+    openMenu: string;
+    closeMenu: string;
+    toLight: string;
+    toDark: string;
+    language: string;
+  };
+  hero: {
+    greeting: string;
+    role: string;
+    tagline: string;
+    ctaProjects: string;
+    ctaContact: string;
+  };
+  player: {
+    classLabel: string;
+    classValue: string;
+    levelLabel: string;
+    levelValue: (years: number) => string;
+    baseLabel: string;
+    available: string;
+    unavailable: string;
+  };
+  weather: {
+    title: string;
+    locating: string;
+    loading: string;
+    error: string;
+    noData: string;
+    wind: string;
+    fallback: string;
+    unknown: string;
+    conditions: Record<number, string>;
+  };
+  about: {
+    title: string;
+    bio: string[];
+    stats: { label: string; value: string }[];
+  };
+  skills: {
+    title: string;
+    groups: { title: string; items: string[] }[];
+  };
+  projects: { title: string; code: string; demo: string; items: Project[] };
+  experience: { title: string; items: Quest[] };
+  contact: { kicker: string; title: string; text: string };
+  footer: { builtWith: string };
+}

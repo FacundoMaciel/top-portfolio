@@ -1,34 +1,34 @@
 import { useEffect, useState } from 'react';
+import type { Coords } from '../types/weather';
 
-export function useUserLocation(defaultLocation = { lat: -27.48, lon: -58.83 }) {
-  const [location, setLocation] = useState<{ lat: number; lon: number }>(defaultLocation);
-  const [error, setError] = useState<string | null>(null);
+// Corrientes, AR: se usa si el usuario no comparte su ubicación
+export const DEFAULT_LOCATION: Coords = { lat: -27.48, lon: -58.83 };
+
+/**
+ * Devuelve la ubicación del usuario. Hasta resolver la geolocalización
+ * `location` es null, así el clima se pide una sola vez con la ubicación final.
+ */
+export function useUserLocation() {
+  const [location, setLocation] = useState<Coords | null>(null);
+  const [isFallback, setIsFallback] = useState(false);
 
   useEffect(() => {
+    const applyFallback = () => {
+      setIsFallback(true);
+      setLocation(DEFAULT_LOCATION);
+    };
+
     if (!navigator.geolocation) {
-      setError('Geolocalización no disponible en este navegador');
+      applyFallback();
       return;
     }
 
     navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        setLocation({
-          lat: pos.coords.latitude,
-          lon: pos.coords.longitude,
-        });
-      },
-      (err) => {
-        console.warn('Error de geolocalización:', err);
-        setError('No se pudo obtener tu ubicación. Mostrando clima de Corrientes.');
-        setLocation(defaultLocation); // fallback automático
-      },
-      {
-        enableHighAccuracy: true,
-        timeout: 5000,
-        maximumAge: 0,
-      }
+      (pos) => setLocation({ lat: pos.coords.latitude, lon: pos.coords.longitude }),
+      applyFallback,
+      { enableHighAccuracy: false, timeout: 6000, maximumAge: 10 * 60 * 1000 }
     );
   }, []);
 
-  return { location, error };
+  return { location, isFallback };
 }

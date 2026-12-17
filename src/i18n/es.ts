@@ -1,0 +1,174 @@
+import type { Dictionary } from './types';
+import { profile } from '../data/profile';
+
+export const es: Dictionary = {
+  meta: {
+    title: `${profile.name} · Desarrollador Full Stack`,
+    description: `${profile.name} — Desarrollador Full Stack. Portfolio, proyectos y contacto.`,
+  },
+  nav: {
+    links: [
+      { id: 'about', label: 'Sobre mí' },
+      { id: 'skills', label: 'Skills' },
+      { id: 'projects', label: 'Proyectos' },
+      { id: 'experience', label: 'Experiencia' },
+      { id: 'contact', label: 'Contacto' },
+    ],
+    openMenu: 'Abrir menú',
+    closeMenu: 'Cerrar menú',
+    toLight: 'Cambiar a modo claro',
+    toDark: 'Cambiar a modo oscuro',
+    language: 'Idioma',
+  },
+  hero: {
+    greeting: 'hola, mundo',
+    role: 'Desarrollador Full Stack',
+    tagline:
+      'Construyo aplicaciones web rápidas y escalables, del frontend a la base de datos, con atención al detalle.',
+    ctaProjects: 'Ver proyectos',
+    ctaContact: 'Contactar',
+  },
+  player: {
+    classLabel: 'Clase',
+    classValue: 'Full Stack',
+    levelLabel: 'Nivel',
+    levelValue: (years) => `${years} años XP`,
+    baseLabel: 'Base',
+    available: 'Disponible para proyectos',
+    unavailable: 'No disponible',
+  },
+  weather: {
+    title: '// clima',
+    locating: 'Obteniendo ubicación...',
+    loading: 'Cargando clima...',
+    error: 'No se pudo cargar el clima',
+    noData: 'Sin datos',
+    wind: 'VIENTO',
+    fallback: 'Sin acceso a tu ubicación · mostrando Corrientes',
+    unknown: 'Condición desconocida',
+    conditions: {
+      0: 'Despejado',
+      1: 'Mayormente despejado',
+      2: 'Parcialmente nublado',
+      3: 'Nublado',
+      45: 'Niebla',
+      48: 'Niebla con escarcha',
+      51: 'Llovizna ligera',
+      53: 'Llovizna',
+      55: 'Llovizna intensa',
+      56: 'Llovizna helada',
+      57: 'Llovizna helada intensa',
+      61: 'Lluvia ligera',
+      63: 'Lluvia',
+      65: 'Lluvia intensa',
+      66: 'Lluvia helada',
+      67: 'Lluvia helada intensa',
+      71: 'Nevada ligera',
+      73: 'Nevada',
+      75: 'Nevada intensa',
+      77: 'Granizo fino',
+      80: 'Chubascos ligeros',
+      81: 'Chubascos',
+      82: 'Chubascos fuertes',
+      85: 'Chubascos de nieve',
+      86: 'Chubascos de nieve fuertes',
+      95: 'Tormenta',
+      96: 'Tormenta con granizo',
+      99: 'Tormenta con granizo fuerte',
+    },
+  },
+  about: {
+    title: 'Sobre mí',
+    bio: [
+      'Soy desarrollador full stack con 4 años de experiencia en JavaScript y TypeScript, construyendo interfaces modernas con React y servicios con Node.js. Hoy trabajo en proyectos de scraping y extracción masiva de datos.',
+      'Llevo 3 años trabajando con bases de datos relacionales como PostgreSQL, MySQL y SQLite, y durante el último año sumé Python y nuevos frameworks, lo que me permite acompañar un producto de punta a punta.',
+      'Fuera del código me vas a encontrar jugando, explorando nuevas herramientas o puliendo algún side project.',
+    ],
+    stats: [
+      { label: 'Años de XP', value: `${profile.yearsOfExperience}+` },
+      { label: 'Proyectos', value: '10+' },
+      { label: 'Tecnologías', value: '15+' },
+    ],
+  },
+  skills: {
+    title: 'Skills',
+    groups: [
+      {
+        title: 'Frontend',
+        items: [
+          'JavaScript',
+          'TypeScript',
+          'React',
+          'React Native',
+          'Next.js',
+          'Astro',
+          'Tailwind CSS',
+        ],
+      },
+      {
+        title: 'Backend & Scraping',
+        items: ['Node.js', 'Puppeteer', 'APIs REST', 'Python', 'Git'],
+      },
+      {
+        title: 'Bases de datos',
+        items: ['PostgreSQL', 'MySQL', 'SQLite', 'MongoDB'],
+      },
+    ],
+  },
+  projects: {
+    title: 'Proyectos',
+    code: 'código',
+    demo: 'demo',
+    items: [
+      {
+        title: 'Portfolio',
+        description:
+          'Este sitio: diseño minimalista con estética HUD, modo claro/oscuro, español/inglés y widget de clima en tiempo real.',
+        tags: ['React', 'TypeScript', 'Tailwind'],
+        repo: profile.githubUrl,
+      },
+      {
+        title: 'Proyecto destacado',
+        description: 'Breve descripción del problema que resolviste y del impacto que tuvo.',
+        tags: ['React', 'API REST'],
+      },
+      {
+        title: 'Otro proyecto',
+        description: 'Contá qué construiste, con qué tecnologías y qué aprendiste en el proceso.',
+        tags: ['TypeScript', 'Node.js'],
+      },
+    ],
+  },
+  experience: {
+    title: 'Experiencia',
+    items: [
+      {
+        period: '2024 — Actualidad',
+        role: 'Ssr Software Engineer',
+        company: 'Geti Solutions',
+        description:
+          'Desarrollo de proyectos de scraping y extracción masiva de datos con Node.js, Puppeteer y otras herramientas.',
+      },
+      {
+        period: '2023 — 2024',
+        role: 'Front End Developer',
+        company: 'Axionline',
+        description:
+          'Desarrollo de aplicaciones web responsive y mobile con React, React Native, Tailwind CSS, Astro y Next.js.',
+      },
+      {
+        period: '2022 — 2024',
+        role: 'Full Stack Developer',
+        company: 'Freelance',
+        description:
+          'Construcción de aplicaciones web escalables con JavaScript, TypeScript, Node.js y distintas bases de datos y frameworks.',
+      },
+    ],
+  },
+  contact: {
+    kicker: '¿Player 2 listo?',
+    title: 'Hablemos de tu próximo proyecto',
+    text: 'Estoy abierto a nuevas oportunidades y colaboraciones. Respondo rápido.',
+  },
+  footer: { builtWith: 'hecho con React + Tailwind' },
+};
