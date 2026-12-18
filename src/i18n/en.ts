@@ -119,24 +119,36 @@ export const en: Dictionary = {
   projects: {
     title: 'Projects',
     code: 'code',
-    demo: 'demo',
+    demo: 'live',
     items: [
+      {
+        title: 'SabumFit',
+        description:
+          'Landing page for a gym: showcases its disciplines (CrossFit, strength, functional training, powerlifting and weightlifting), instructors and a photo gallery, with smooth scroll navigation and a responsive design.',
+        tags: ['React', 'JavaScript', 'Vite', 'Bootstrap'],
+        repo: 'https://github.com/FacundoMaciel/gym_sabumFit',
+        demo: 'https://gym-sabum-fit.vercel.app/',
+      },
+      {
+        title: 'Axionline Reclamos App',
+        description:
+          'Web and mobile app where citizens report public issues (garbage, loose cables, etc.) and municipal staff manage them: claim creation and tracking, login, account recovery and Google Maps integration.',
+        tags: ['React', 'React Native', 'TypeScript', 'Google Maps'],
+        demo: 'https://reclamos.ciudaddecorrientes.gov.ar/',
+      },
+      {
+        title: 'Dorados on the Fly',
+        description:
+          'Freelance landing page for a fly fishing company: offers, image gallery and contact, with an elegant, responsive design.',
+        tags: ['Astro', 'React', 'Tailwind CSS'],
+        demo: 'https://www.doradosonthefly.com/',
+      },
       {
         title: 'Portfolio',
         description:
           'This site: minimalist HUD-inspired design, light/dark mode, Spanish/English and a real-time weather widget.',
-        tags: ['React', 'TypeScript', 'Tailwind'],
-        repo: profile.githubUrl,
-      },
-      {
-        title: 'Featured project',
-        description: 'A short description of the problem you solved and the impact it had.',
-        tags: ['React', 'REST API'],
-      },
-      {
-        title: 'Another project',
-        description: 'Explain what you built, which technologies you used and what you learned.',
-        tags: ['TypeScript', 'Node.js'],
+        tags: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
+        repo: `${profile.githubUrl}/top-portfolio`,
       },
     ],
   },

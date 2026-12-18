@@ -7,7 +7,7 @@ export function Projects() {
 
   return (
     <Section id="projects" index="03" title={t.projects.title}>
-      <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid gap-6 sm:grid-cols-2">
         {t.projects.items.map((project, i) => (
           <li
             key={project.title}

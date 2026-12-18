@@ -119,24 +119,36 @@ export const es: Dictionary = {
   projects: {
     title: 'Proyectos',
     code: 'código',
-    demo: 'demo',
+    demo: 'sitio',
     items: [
+      {
+        title: 'SabumFit',
+        description:
+          'Landing page para un gimnasio: presentación de disciplinas (CrossFit, fuerza, funcional, powerlifting y weightlifting), instructores y galería de fotos, con navegación por scroll suave y diseño responsive.',
+        tags: ['React', 'JavaScript', 'Vite', 'Bootstrap'],
+        repo: 'https://github.com/FacundoMaciel/gym_sabumFit',
+        demo: 'https://gym-sabum-fit.vercel.app/',
+      },
+      {
+        title: 'Axionline Reclamos App',
+        description:
+          'Aplicación web y mobile para que los vecinos reporten problemas en la vía pública (basura, cables sueltos, etc.) y el personal municipal los gestione: alta y seguimiento de reclamos, login, recuperación de cuenta e integración con Google Maps.',
+        tags: ['React', 'React Native', 'TypeScript', 'Google Maps'],
+        demo: 'https://reclamos.ciudaddecorrientes.gov.ar/',
+      },
+      {
+        title: 'Dorados on the Fly',
+        description:
+          'Landing page freelance para una empresa de pesca con mosca: ofertas, galería de imágenes y contacto, con un diseño elegante y responsive.',
+        tags: ['Astro', 'React', 'Tailwind CSS'],
+        demo: 'https://www.doradosonthefly.com/',
+      },
       {
         title: 'Portfolio',
         description:
           'Este sitio: diseño minimalista con estética HUD, modo claro/oscuro, español/inglés y widget de clima en tiempo real.',
-        tags: ['React', 'TypeScript', 'Tailwind'],
-        repo: profile.githubUrl,
-      },
-      {
-        title: 'Proyecto destacado',
-        description: 'Breve descripción del problema que resolviste y del impacto que tuvo.',
-        tags: ['React', 'API REST'],
-      },
-      {
-        title: 'Otro proyecto',
-        description: 'Contá qué construiste, con qué tecnologías y qué aprendiste en el proceso.',
-        tags: ['TypeScript', 'Node.js'],
+        tags: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
+        repo: `${profile.githubUrl}/top-portfolio`,
       },
     ],
   },
