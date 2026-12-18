@@ -86,7 +86,7 @@ export const es: Dictionary = {
     bio: [
       `Soy desarrollador full stack con ${years(xp.career)} de experiencia en JavaScript y TypeScript, construyendo interfaces modernas con React y servicios con Node.js. Hoy trabajo en proyectos de scraping y extracción masiva de datos.`,
       `Llevo ${years(xp.databases)} trabajando con bases de datos relacionales como PostgreSQL, MySQL y SQLite, y hace ${years(xp.python)} sumé Python y nuevos frameworks, lo que me permite acompañar un producto de punta a punta.`,
-      'Fuera del código me vas a encontrar jugando, explorando nuevas herramientas o puliendo algún side project.',
+      'Hoy estoy enfocado en mi trabajo actual, donde me caracterizo por ser responsable, dedicado y detallista en cada entrega. Aun así, siempre estoy dispuesto a escuchar nuevas oportunidades.',
     ],
     stats: [
       { label: 'Años de XP', value: `${xp.career}+` },
@@ -211,8 +211,8 @@ export const es: Dictionary = {
   },
   contact: {
     sectionTitle: 'Contacto',
-    kicker: '¿Player 2 listo?',
+    kicker: '¿Hablamos?',
     title: 'Hablemos de tu próximo proyecto',
-    text: 'Estoy abierto a nuevas oportunidades y colaboraciones. Respondo rápido.',
+    text: 'Estoy abierto a nuevas oportunidades y colaboraciones.',
   },
 };

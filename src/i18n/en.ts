@@ -86,7 +86,7 @@ export const en: Dictionary = {
     bio: [
       `I'm a full stack developer with ${years(xp.career)} of experience in JavaScript and TypeScript, building modern interfaces with React and services with Node.js. I currently work on web scraping and large-scale data extraction projects.`,
       `I've been working with relational databases such as PostgreSQL, MySQL and SQLite for ${years(xp.databases)}, and ${years(xp.python)} ago I added Python and new frameworks to my toolkit, which lets me take a product from end to end.`,
-      "Away from the keyboard you'll find me gaming, exploring new tools or polishing a side project.",
+      "Right now I'm focused on my current role, where I'm known for being responsible, dedicated and detail-oriented in everything I deliver. That said, I'm always open to hearing about new opportunities.",
     ],
     stats: [
       { label: 'Years of XP', value: `${xp.career}+` },
@@ -211,8 +211,8 @@ export const en: Dictionary = {
   },
   contact: {
     sectionTitle: 'Contact',
-    kicker: 'Player 2 ready?',
+    kicker: "Let's talk?",
     title: "Let's talk about your next project",
-    text: "I'm open to new opportunities and collaborations. I reply fast.",
+    text: "I'm open to new opportunities and collaborations.",
   },
 };
