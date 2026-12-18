@@ -16,7 +16,7 @@ export function WeatherCard() {
         {location && (
           <span className="truncate">
             {isDefault
-              ? profile.location
+              ? profile.base.label
               : `${location.lat.toFixed(2)}, ${location.lon.toFixed(2)}`}
           </span>
         )}

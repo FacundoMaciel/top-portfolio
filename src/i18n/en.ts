@@ -1,5 +1,7 @@
 import type { Dictionary } from './types';
-import { profile } from '../data/profile';
+import { experienceYears as xp, profile } from '../data/profile';
+
+const years = (n: number) => (n === 1 ? 'a year' : `${n} years`);
 
 export const en: Dictionary = {
   meta: {
@@ -12,6 +14,7 @@ export const en: Dictionary = {
       { id: 'skills', label: 'Skills' },
       { id: 'projects', label: 'Projects' },
       { id: 'experience', label: 'Experience' },
+      { id: 'education', label: 'Education' },
       { id: 'contact', label: 'Contact' },
     ],
     openMenu: 'Open menu',
@@ -32,7 +35,7 @@ export const en: Dictionary = {
     classLabel: 'Class',
     classValue: 'Full Stack',
     levelLabel: 'Level',
-    levelValue: (years) => `${years} yrs XP`,
+    levelValue: (n) => `${n} yrs XP`,
     baseLabel: 'Base',
     available: 'Open to new projects',
     unavailable: 'Not available',
@@ -81,15 +84,15 @@ export const en: Dictionary = {
   about: {
     title: 'About me',
     bio: [
-      "I'm a full stack developer with 4 years of experience in JavaScript and TypeScript, building modern interfaces with React and services with Node.js. I currently work on web scraping and large-scale data extraction projects.",
-      "I've been working with relational databases such as PostgreSQL, MySQL and SQLite for 3 years, and over the last year I added Python and new frameworks to my toolkit, which lets me take a product from end to end.",
+      `I'm a full stack developer with ${years(xp.career)} of experience in JavaScript and TypeScript, building modern interfaces with React and services with Node.js. I currently work on web scraping and large-scale data extraction projects.`,
+      `I've been working with relational databases such as PostgreSQL, MySQL and SQLite for ${years(xp.databases)}, and ${years(xp.python)} ago I added Python and new frameworks to my toolkit, which lets me take a product from end to end.`,
       "Away from the keyboard you'll find me gaming, exploring new tools or polishing a side project.",
     ],
     stats: [
-      { label: 'Years of XP', value: `${profile.yearsOfExperience}+` },
+      { label: 'Years of XP', value: `${xp.career}+` },
       { label: 'Projects', value: '10+' },
-      { label: 'Technologies', value: '15+' },
     ],
+    stackLabel: 'Main stack',
   },
   skills: {
     title: 'Skills',
@@ -178,10 +181,38 @@ export const en: Dictionary = {
       },
     ],
   },
+  education: {
+    title: 'Education',
+    studiesTitle: 'Education & certifications',
+    items: [
+      {
+        title: 'Full Stack Web Developer',
+        institution: 'Henry Bootcamp',
+        period: '2022',
+        detail: '700 hours of theory and hands-on practice.',
+      },
+      {
+        title: 'Front End Developer & Front End Specialist',
+        institution: 'LinkedIn Learning',
+        period: '2023',
+        detail: 'Learning paths · 26 hours of content.',
+      },
+      {
+        title: "Bachelor's degree in Psychology",
+        institution: 'Universidad de la Cuenca del Plata',
+        period: 'On hold',
+      },
+    ],
+    languagesTitle: 'Languages',
+    languages: [
+      { name: 'Spanish', level: 'Native' },
+      { name: 'English', level: 'B2 · Upper intermediate', note: 'EF SET' },
+    ],
+  },
   contact: {
+    sectionTitle: 'Contact',
     kicker: 'Player 2 ready?',
     title: "Let's talk about your next project",
     text: "I'm open to new opportunities and collaborations. I reply fast.",
   },
-  footer: { builtWith: 'built with React + Tailwind' },
 };

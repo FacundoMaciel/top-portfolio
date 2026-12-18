@@ -38,7 +38,7 @@ export function Navbar() {
         </a>
 
         <div className="flex items-center gap-6 lg:gap-8">
-          <ul className="hidden items-center gap-6 md:flex lg:gap-8">
+          <ul className="hidden items-center gap-6 lg:flex xl:gap-8">
             {t.nav.links.map((link, i) => (
               <li key={link.id}>
                 <a
@@ -59,7 +59,7 @@ export function Navbar() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
-            className="relative -mr-2 -ml-2 grid size-10 place-items-center md:hidden"
+            className="relative -mr-2 -ml-2 grid size-10 place-items-center lg:hidden"
           >
             <span
               className={`absolute h-px w-5 bg-fg transition-transform ${open ? 'rotate-45' : '-translate-y-1.5'}`}
@@ -75,7 +75,7 @@ export function Navbar() {
       </nav>
 
       {open && (
-        <div id="mobile-menu" className="h-[calc(100dvh-4rem)] border-t border-line md:hidden">
+        <div id="mobile-menu" className="h-[calc(100dvh-4rem)] border-t border-line lg:hidden">
           <ul className="flex flex-col gap-1 px-5 py-6">
             {t.nav.links.map((link, i) => (
               <li key={link.id}>

@@ -1,73 +1,67 @@
-# React + TypeScript + Vite
+# Facundo Maciel · Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portfolio personal de **Facundo Maciel**, desarrollador full stack.
 
-Currently, two official plugins are available:
+🔗 **[portfoliofcm.vercel.app](https://portfoliofcm.vercel.app)**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+![Vista previa del portfolio](public/og-image.png)
 
-## React Compiler
+## Características
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Diseño oscuro y minimalista con detalles de estética HUD/gamer.
+- **Modo claro y oscuro**: respeta la preferencia del sistema y recuerda la elección.
+- **Español e inglés**: detecta el idioma del navegador y recuerda la elección.
+- **Totalmente responsive**, de celular a escritorio.
+- **Widget de clima en tiempo real** ([Open-Meteo](https://open-meteo.com/)), sin pedir permisos al cargar.
+- Optimizado: fuentes self-hosted y precargadas, sin efectos costosos al hacer scroll, caché de larga duración para los assets y vista previa (Open Graph) al compartir el link.
 
-## Expanding the ESLint configuration
+## Stack
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- [React 19](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
+- [Vite](https://vite.dev/)
+- [Tailwind CSS 4](https://tailwindcss.com/)
+- Deploy en [Vercel](https://vercel.com/)
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Desarrollo
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Requiere Node.js 20 o superior.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev       # servidor de desarrollo
+npm run build     # build de producción en dist/
+npm run preview   # sirve el build localmente
+npm run lint      # ESLint
+npm run format    # Prettier
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Editar el contenido
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Todo el contenido vive en dos lugares, separado del diseño:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Archivo | Qué contiene |
+| --- | --- |
+| [`src/data/profile.ts`](src/data/profile.ts) | Datos que no dependen del idioma: nombre, email, redes, URL del sitio, ciudad base y años de inicio (la experiencia se calcula sola). |
+| [`src/i18n/es.ts`](src/i18n/es.ts) / [`src/i18n/en.ts`](src/i18n/en.ts) | Todos los textos en cada idioma: bio, skills, proyectos, experiencia, formación, etc. TypeScript avisa si falta un texto en alguno de los dos. |
+
+El título y la descripción de `index.html` (incluidas las etiquetas Open Graph) se completan al compilar a partir de `es.ts` y `profile.ts`.
+
+La paleta de colores de ambos temas está en [`src/styles/index.css`](src/styles/index.css).
+
+## Estructura
+
 ```
+src/
+├── components/     # Secciones del sitio (Hero, About, Skills, Projects, ...)
+│   └── ui/         # Componentes reutilizables (Section, Tag, TechIcons)
+├── data/           # Datos del perfil
+├── hooks/          # Ubicación y clima
+├── i18n/           # Traducciones y preferencias (idioma y tema)
+├── services/       # Cliente de Open-Meteo
+└── styles/         # Tema y estilos globales
+```
+
+## Créditos
+
+- Fuentes: [Space Grotesk](https://github.com/floriankarsten/space-grotesk) y [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) (SIL Open Font License, ver `public/fonts/`).
+- Íconos de tecnologías: [Simple Icons](https://simpleicons.org/) (CC0).

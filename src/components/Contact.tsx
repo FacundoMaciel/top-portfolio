@@ -6,7 +6,7 @@ export function Contact() {
   const { t } = usePreferences();
 
   return (
-    <Section id="contact" index="05" title={t.nav.links[4].label}>
+    <Section id="contact" index="06" title={t.contact.sectionTitle}>
       <div className="hud border border-line bg-surface px-6 py-12 text-center sm:px-12 sm:py-16">
         <p className="font-mono text-xs uppercase tracking-widest text-accent">
           {t.contact.kicker}

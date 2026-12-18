@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
+import { profile } from '../data/profile';
 import type { Coords } from '../types/weather';
 
-// Corrientes, AR: ubicación por defecto ("Base" del portfolio)
-export const DEFAULT_LOCATION: Coords = { lat: -27.48, lon: -58.83 };
+// Ubicación por defecto: la ciudad base del perfil
+const DEFAULT_LOCATION: Coords = { lat: profile.base.lat, lon: profile.base.lon };
 
 const GEO_OPTIONS: PositionOptions = {
   enableHighAccuracy: false,

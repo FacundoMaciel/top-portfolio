@@ -2,8 +2,6 @@ import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react
 import { dictionaries, PreferencesContext } from './preferences';
 import type { Lang, Theme } from './types';
 
-const THEME_COLORS: Record<Theme, string> = { dark: '#07080c', light: '#f6f7f9' };
-
 // El script inline de index.html ya aplicó tema e idioma antes del primer render
 const root = document.documentElement;
 const initialTheme = (): Theme => (root.dataset.theme === 'light' ? 'light' : 'dark');
@@ -23,9 +21,14 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     root.dataset.theme = theme;
-    document
-      .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', THEME_COLORS[theme]);
+    // El color de la barra del navegador sale del CSS (única fuente de la paleta)
+    let meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (!meta) {
+      meta = document.createElement('meta');
+      meta.name = 'theme-color';
+      document.head.append(meta);
+    }
+    meta.content = getComputedStyle(root).getPropertyValue('--color-bg').trim();
   }, [theme]);
 
   useEffect(() => {

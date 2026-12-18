@@ -1,5 +1,5 @@
 import { WeatherCard } from './WeatherCard';
-import { profile } from '../data/profile';
+import { experienceYears, profile } from '../data/profile';
 import { usePreferences } from '../i18n/preferences';
 
 export function Hero() {
@@ -48,8 +48,8 @@ function PlayerCard() {
   const { t } = usePreferences();
   const rows = [
     { k: t.player.classLabel, v: t.player.classValue },
-    { k: t.player.levelLabel, v: t.player.levelValue(profile.yearsOfExperience) },
-    { k: t.player.baseLabel, v: profile.location },
+    { k: t.player.levelLabel, v: t.player.levelValue(experienceYears.career) },
+    { k: t.player.baseLabel, v: profile.base.label },
   ];
 
   return (

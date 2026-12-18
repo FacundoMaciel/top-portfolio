@@ -1,7 +1,7 @@
 export type Lang = 'es' | 'en';
 export type Theme = 'dark' | 'light';
 
-export type SectionId = 'about' | 'skills' | 'projects' | 'experience' | 'contact';
+export type SectionId = 'about' | 'skills' | 'projects' | 'experience' | 'education' | 'contact';
 
 export interface Project {
   title: string;
@@ -16,6 +16,13 @@ export interface Quest {
   role: string;
   company: string;
   description: string;
+}
+
+export interface Study {
+  title: string;
+  institution: string;
+  period: string;
+  detail?: string;
 }
 
 export interface Dictionary {
@@ -60,6 +67,7 @@ export interface Dictionary {
     title: string;
     bio: string[];
     stats: { label: string; value: string }[];
+    stackLabel: string;
   };
   skills: {
     title: string;
@@ -67,6 +75,12 @@ export interface Dictionary {
   };
   projects: { title: string; code: string; demo: string; items: Project[] };
   experience: { title: string; items: Quest[] };
-  contact: { kicker: string; title: string; text: string };
-  footer: { builtWith: string };
+  education: {
+    title: string;
+    studiesTitle: string;
+    items: Study[];
+    languagesTitle: string;
+    languages: { name: string; level: string; note?: string }[];
+  };
+  contact: { sectionTitle: string; kicker: string; title: string; text: string };
 }

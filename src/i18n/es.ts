@@ -1,5 +1,7 @@
 import type { Dictionary } from './types';
-import { profile } from '../data/profile';
+import { experienceYears as xp, profile } from '../data/profile';
+
+const years = (n: number) => (n === 1 ? 'un año' : `${n} años`);
 
 export const es: Dictionary = {
   meta: {
@@ -12,6 +14,7 @@ export const es: Dictionary = {
       { id: 'skills', label: 'Skills' },
       { id: 'projects', label: 'Proyectos' },
       { id: 'experience', label: 'Experiencia' },
+      { id: 'education', label: 'Formación' },
       { id: 'contact', label: 'Contacto' },
     ],
     openMenu: 'Abrir menú',
@@ -32,7 +35,7 @@ export const es: Dictionary = {
     classLabel: 'Clase',
     classValue: 'Full Stack',
     levelLabel: 'Nivel',
-    levelValue: (years) => `${years} años XP`,
+    levelValue: (n) => `${years(n)} XP`,
     baseLabel: 'Base',
     available: 'Disponible para proyectos',
     unavailable: 'No disponible',
@@ -81,15 +84,15 @@ export const es: Dictionary = {
   about: {
     title: 'Sobre mí',
     bio: [
-      'Soy desarrollador full stack con 4 años de experiencia en JavaScript y TypeScript, construyendo interfaces modernas con React y servicios con Node.js. Hoy trabajo en proyectos de scraping y extracción masiva de datos.',
-      'Llevo 3 años trabajando con bases de datos relacionales como PostgreSQL, MySQL y SQLite, y durante el último año sumé Python y nuevos frameworks, lo que me permite acompañar un producto de punta a punta.',
+      `Soy desarrollador full stack con ${years(xp.career)} de experiencia en JavaScript y TypeScript, construyendo interfaces modernas con React y servicios con Node.js. Hoy trabajo en proyectos de scraping y extracción masiva de datos.`,
+      `Llevo ${years(xp.databases)} trabajando con bases de datos relacionales como PostgreSQL, MySQL y SQLite, y hace ${years(xp.python)} sumé Python y nuevos frameworks, lo que me permite acompañar un producto de punta a punta.`,
       'Fuera del código me vas a encontrar jugando, explorando nuevas herramientas o puliendo algún side project.',
     ],
     stats: [
-      { label: 'Años de XP', value: `${profile.yearsOfExperience}+` },
+      { label: 'Años de XP', value: `${xp.career}+` },
       { label: 'Proyectos', value: '10+' },
-      { label: 'Tecnologías', value: '15+' },
     ],
+    stackLabel: 'Stack principal',
   },
   skills: {
     title: 'Skills',
@@ -178,10 +181,38 @@ export const es: Dictionary = {
       },
     ],
   },
+  education: {
+    title: 'Formación',
+    studiesTitle: 'Educación y certificaciones',
+    items: [
+      {
+        title: 'Full Stack Web Developer',
+        institution: 'Henry Bootcamp',
+        period: '2022',
+        detail: '700 horas de cursado teórico-práctico.',
+      },
+      {
+        title: 'Desarrollador Front End y Especialista Front End',
+        institution: 'LinkedIn Learning',
+        period: '2023',
+        detail: 'Itinerarios de aprendizaje · 26 horas de contenido.',
+      },
+      {
+        title: 'Licenciatura en Psicología',
+        institution: 'Universidad de la Cuenca del Plata',
+        period: 'En pausa',
+      },
+    ],
+    languagesTitle: 'Idiomas',
+    languages: [
+      { name: 'Español', level: 'Nativo' },
+      { name: 'Inglés', level: 'B2 · Intermedio/Avanzado', note: 'EF SET' },
+    ],
+  },
   contact: {
+    sectionTitle: 'Contacto',
     kicker: '¿Player 2 listo?',
     title: 'Hablemos de tu próximo proyecto',
     text: 'Estoy abierto a nuevas oportunidades y colaboraciones. Respondo rápido.',
   },
-  footer: { builtWith: 'hecho con React + Tailwind' },
 };
